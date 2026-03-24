@@ -1,0 +1,239 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Bold;\f1\fswiss\fcharset0 Helvetica;\f2\fswiss\fcharset0 Helvetica-Oblique;
+}
+{\colortbl;\red255\green255\blue255;\red73\green0\blue1;\red253\green128\blue8;\red206\green59\blue5;
+}
+{\*\expandedcolortbl;;\cssrgb\c36221\c2639\c0;\cssrgb\c100000\c57637\c0;\cssrgb\c85233\c31565\c0;
+}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{hyphen\}}{\leveltext\leveltemplateid2\'01\uc0\u8259 ;}{\levelnumbers;}\fi-360\li1440\lin1440 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\margl1440\margr1440\vieww28180\viewh14720\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\b\fs38 \cf2 LOAN DEFAULT RISK \'97 PRODUCTION ML SERVICE
+\f1\b0\fs28 \cf0 \
+\
+1. 
+\f0\b Overview
+\f1\b0 \
+This project implements a production-style machine learning system to predict loan default risk using structured financial data.\
+The service exposes a REST API for real-time inference, along with monitoring, drift detection, logging, and model versioning.\
+\
+
+\f0\b System includes:
+\f1\b0 \
+- Logistic Regression\
+- Probability calibration (Platt scaling)\
+- Cost-based threshold optimization\
+- Time-based validation split\
+- Custom feature transformers\
+- Structured prediction logging\
+- Drift monitoring endpoints\
+- Dockerized deployment\
+- Environment-based configuration\
+- Model version tracking\
+\
+\
+2. 
+\f0\b Business Objective
+\f1\b0 \
+Goal: Predict whether a borrower will default on a loan\
+\
+Target:\
+0 \uc0\u8594  Non-Defaulter\
+1 \uc0\u8594  Defaulter\
+\
+
+\f0\b Business risk:
+\f1\b0 \
+False Negative \uc0\u8594  financial loss\
+False Positive \uc0\u8594  lost opportunity\
+\
+Threshold optimized using expected loss.\
+\
+\
+3. 
+\f0\b Dataset
+\f1\b0 \
+\ul Dataset\ulnone : Lending Club Loan Dataset\
+\
+Only used:\
+- Fully Paid\
+- Charged Off\
+\
+
+\f0\b Time-based split:
+\f1\b0 \
+\pard\tx220\tx720\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\li720\fi-720\pardirnatural\partightenfactor0
+\ls1\ilvl0\cf0 {\listtext	\'95	}\'97 Train \uc0\u8594  Old loans\
+\pard\tx940\tx1440\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\li1440\fi-1440\pardirnatural\partightenfactor0
+\ls1\ilvl1\cf0 {\listtext	\uc0\u8259 	}\'97 Calib \uc0\u8594  Mid period\
+{\listtext	\uc0\u8259 	}\'97 Test \uc0\u8594  Latest loans\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+\cf0 \
+\
+4. 
+\f0\b Training Pipeline
+\f1\b0 \
+Raw Data\
+\'97 Feature Selection \
+\'97 Time-based Split\
+\'97 Custom Transformers\
+\'97 Feature Pipelines\
+\'97 ColumnTransformer\
+\'97 Logistic Regression\
+\'97 Calibration\
+\'97 Threshold Optimization\
+\'97 Serialize model\
+\
+\
+5. 
+\f0\b Calibration Strategy
+\f1\b0 \
+\ul Used\ulnone  \
+\'97 CalibratedClassifierCV\
+\'97 method = sigmoid\
+\'97 cv = prefit\
+\
+\cf3 Calibration ensures predicted probability matches true default risk.\cf0 \
+\
+\
+6. 
+\f0\b Threshold Optimization
+\f1\b0 \
+\'97 Cost_FN = 3\
+\'97 Cost_FP = 1\
+\
+\cf3 Threshold selected minimizing expected loss.\cf0 \
+\
+
+\f0\b Constraint
+\f1\b0 :\
+\ul Predicted default rate\ulnone  <= 50%\
+\
+\ul Final threshold\ulnone  \uc0\u8776  0.24\
+\
+\
+7. 
+\f0\b Inference Pipeline
+\f1\b0 \
+Client\
+\uc0\u8594  FastAPI\
+\uc0\u8594  Pydantic validation\
+\uc0\u8594  Preprocessing\
+\uc0\u8594  Calibrated model\
+\uc0\u8594  Threshold decision\
+\uc0\u8594  Logging\
+\uc0\u8594  JSON response\
+\
+\
+8. 
+\f0\b API Endpoints
+\f1\b0 \
+\
+POST /
+\f2\i predict
+\f1\i0 \
+Returns probability and prediction\
+\
+GET /
+\f2\i health
+\f1\i0 \
+Service health check\
+\
+GET /
+\f2\i metadata
+\f1\i0 \
+Model metadata\
+\
+GET /
+\f2\i computeMetric
+\f1\i0 \
+PSI drift\
+\
+GET /
+\f2\i predDistribution
+\f1\i0 \
+Feature distribution\
+\
+\
+9. 
+\f0\b Prediction Logging
+\f1\b0 \
+Each request logged as JSONL:\
+\{\
+            "\cf4 event\cf0 " : \'93\cf4 PREDICTION\cf0 \'94,\
+            "\cf4 timestamp\cf0 " : timestamp,\
+            "\cf4 request_id\cf0 ": unique ID for every request,\
+            "\cf4 model_version\cf0 " : MODEL_VERSION,\
+            "\cf4 threshold\cf0 " : THRESHOLD,\
+            "\cf4 inputData\cf0 " : input json request,\
+            "\cf4 probability\cf0 " : probability,\
+            "\cf4 prediction\cf0 ": (probability >= threshold)   \
+\}\
+\
+\
+10. 
+\f0\b Drift Detection
+\f1\b0 \
+\
+\ul Score drift\ulnone :\
+\'97 mean probability\
+\'97 std probability\
+\
+\ul Feature drift\ulnone :\
+\'97 live mean vs training mean\
+\
+\ul PSI\ulnone :\
+\'97 >0.2 moderate\
+\'97 >0.5 severe\
+\
+\
+11. 
+\f0\b Docker Deployment
+\f1\b0 \
+\
+\ul Build\ulnone :\
+\'97 docker build -t loan-risk-api .\
+\
+\ul Run\ulnone :\
+\'97 docker run -p 8000:8000 -v $(pwd)/service/logs:/app/service/logs loan-risk-api\
+\
+\
+12. 
+\f0\b Environment Variables
+\f1\b0 \
+\
+MODEL_PATH\
+THRESHOLD_PATH\
+PREDICTION_PATH\
+\
+13. 
+\f0\b Repository Structure
+\f1\b0 \
+\
+loan-risk/\
+  |\uc0\u9472 \u9472  training/\
+  |\uc0\u9472 \u9472  service/\
+  |    |\uc0\u9472 \u9472  app/\
+  |    |\uc0\u9472 \u9472  model/\
+  |    |\uc0\u9472 \u9472  logs/\
+  |    |\uc0\u9472 \u9472  Dockerfile\
+  |\uc0\u9472 \u9472  README.txt\
+\
+\
+14. 
+\f0\b Known Limitations
+\f1\b0 \
+\
+\'97 No authentication\
+\'97 No auto retraining\
+\'97 Single model deployment\
+\
+\
+15. 
+\f0\b Future Work
+\f1\b0 \
+\
+\'97 Auto retraining\
+\'97 Kubernetes deployment}

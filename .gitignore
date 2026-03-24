@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+training/venv/
+.env
+
+logs/
+*.jsonl
+
+service/model
+*.joblib
+
+training/data
+*.csv
+
+.DS_Store
